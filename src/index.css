@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #FAF6F0;
+    --color-surface: #FFFFFF;
+    --color-deep: #2C1A0A;
+    --color-spice: #B4783C;
+    --color-burnt: #8C5A28;
+    --color-muted: #6B5040;
+    --color-border: #E8D9C8;
+    --color-gold: #D4A017;
+  }
+
+  body {
+    @apply bg-bg text-deep font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-normal;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAB8fHxERER1dXVXV1eIiIj///9gE7+qAAAACXBIWXMAAAsTAAALEwEAmpwYAAABZklEQVQ4y2XQwW3EIBBEUYYG8DE24B4bwLw0wD3WgPkF1gA/0qD8n8iH2l9gP7+zH1Pz37X3v0/vf//99///+9//P9//v///9/v///f/+/1/v//+9/v///3///9/v///f///3///f///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/v///3+///9///7///f///3+///9///7///f/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/PwAAAABJRU5ErkJggg==");
+    background-repeat: repeat;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
