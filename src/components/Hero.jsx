@@ -56,9 +56,14 @@ const Hero = () => {
             className="w-full h-full object-cover"
             loading={current === 0 ? "eager" : "lazy"}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/40 to-transparent"></div>
         </motion.div>
       </AnimatePresence>
+
+      {/* Permanent Gradient Overlay */}
+      <div 
+        className="absolute inset-0 z-[5] pointer-events-none"
+        style={{ background: 'linear-gradient(to right, rgba(20,10,0,0.72) 0%, rgba(20,10,0,0.45) 50%, rgba(20,10,0,0.15) 100%)' }}
+      ></div>
 
       {/* Noise Overlay */}
       <div className="noise-overlay"></div>
@@ -81,11 +86,17 @@ const Hero = () => {
                 </span>
               </div>
               
-              <h1 className="font-serif text-5xl md:text-7xl leading-tight mb-6 whitespace-pre-line">
+              <h1 
+                className="font-serif text-5xl md:text-7xl leading-tight mb-6 whitespace-pre-line"
+                style={{ textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}
+              >
                 {slides[current].title}
               </h1>
               
-              <p className="font-sans text-sm md:text-base text-white/80 mb-10 tracking-wide">
+              <p 
+                className="font-sans text-sm md:text-base text-white/80 mb-10 tracking-wide"
+                style={{ textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}
+              >
                 {slides[current].subtitle}
               </p>
 
