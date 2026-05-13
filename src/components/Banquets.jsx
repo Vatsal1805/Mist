@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { MessageCircle, Phone } from 'lucide-react';
 
 const Banquets = () => {
   return (
@@ -36,14 +37,14 @@ const Banquets = () => {
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 bg-spice text-white font-sans text-xs tracking-widest uppercase rounded-sm hover:bg-burnt transition-all hover:scale-105 shadow-lg flex items-center justify-center"
             >
-              <span className="text-lg mr-2">📱</span> WhatsApp Us
+              <MessageCircle size={18} className="mr-3" /> WhatsApp Us
             </a>
             
             <a 
               href="tel:+917069919918" 
               className="w-full sm:w-auto px-8 py-4 border border-white/40 text-white font-sans text-xs tracking-widest uppercase rounded-sm hover:bg-white/10 transition-all flex items-center justify-center"
             >
-              <span className="text-lg mr-2">📞</span> Call Now
+              <Phone size={18} className="mr-3" /> Call Now
             </a>
           </div>
         </motion.div>

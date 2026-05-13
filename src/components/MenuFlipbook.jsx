@@ -1,21 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { PageFlip } from 'page-flip';
-
-const CoverContent = () => (
-  <div className="absolute inset-0 bg-[#2C1A0A] border-[6px] md:border-[8px] border-[#B4783C] flex flex-col justify-center items-center text-center shadow-[inset_0_0_50px_rgba(0,0,0,0.5)] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')]">
-    <div className="absolute inset-3 md:inset-4 border border-[#B4783C]/50 pointer-events-none"></div>
-    <h3 className="font-serif text-4xl md:text-5xl text-[#B4783C] mb-2 md:mb-4">The Mist</h3>
-    <p className="font-sans text-[9px] md:text-xs tracking-widest uppercase text-white/60 mb-6 md:mb-8">Restaurant & Banquets</p>
-    <p className="font-serif italic text-xl md:text-2xl text-white/90">Menu</p>
-  </div>
-);
 
 const menuData = [
   {
     title: "Soups & Appetizers",
-    gradientPos: "left",
     pageNum: 1,
     items: [
       { name: "Manchow Soup", price: "140", desc: "A dark brown soup prepared with various vegetables" },
@@ -25,7 +14,6 @@ const menuData = [
   },
   {
     title: "South Indian Starters",
-    gradientPos: "right",
     pageNum: 2,
     items: [
       { name: "Idli Sambhar", price: "120", desc: "Steamed rice cakes served with sambhar & chutney" },
@@ -35,7 +23,6 @@ const menuData = [
   },
   {
     title: "Traditional Dosais",
-    gradientPos: "left",
     pageNum: 3,
     items: [
       { name: "Plain Dosa", price: "140", desc: "Classic thin rice crepe served with chutneys" },
@@ -45,7 +32,6 @@ const menuData = [
   },
   {
     title: "Special Dosais",
-    gradientPos: "right",
     pageNum: 4,
     items: [
       { name: "Rava Masala Dosa", price: "200", desc: "Crispy semolina crepe with onions and potato filling" },
@@ -55,7 +41,6 @@ const menuData = [
   },
   {
     title: "Main Course",
-    gradientPos: "left",
     pageNum: 5,
     items: [
       { name: "Dal Makhani", price: "220", desc: "Black lentils simmered overnight with butter and cream" },
@@ -65,7 +50,6 @@ const menuData = [
   },
   {
     title: "Desserts & Drinks",
-    gradientPos: "right",
     pageNum: 6,
     items: [
       { name: "Gulab Jamun", price: "110", desc: "Fried milk dumplings in sugar syrup" },
@@ -75,254 +59,318 @@ const menuData = [
   }
 ];
 
+const CoverContent = () => (
+  <div className="absolute inset-0 bg-[#2C1A0A] border-[6px] md:border-[8px] border-[#B4783C] flex flex-col justify-center items-center text-center shadow-[inset_0_0_50px_rgba(0,0,0,0.5)]">
+    <div className="absolute inset-3 md:inset-4 border border-[#B4783C]/50 pointer-events-none"></div>
+    <h3 className="font-serif text-3xl md:text-5xl text-[#B4783C] mb-2 md:mb-4 uppercase tracking-tighter font-medium">The Mist</h3>
+    <p className="font-sans text-[9px] md:text-xs tracking-[0.2em] uppercase text-white/60 mb-6 md:mb-8 font-light">Restaurant & Banquets</p>
+    <div className="w-12 h-[1px] bg-[#B4783C]/30 mb-4"></div>
+    <p className="font-serif italic text-xl md:text-2xl text-white/90">Menu</p>
+  </div>
+);
+
+const Page = ({ page }) => (
+  <div className="absolute inset-0 bg-[#F5ECD7] flex flex-col p-6 md:p-12 overflow-hidden shadow-inner">
+    <div className="absolute inset-3 md:inset-5 border-[3px] md:border-[6px] border-double border-[#B4783C]/20 pointer-events-none"></div>
+    <div className="relative z-10 flex flex-col h-full">
+      <h3 className="font-serif text-lg md:text-2xl text-[#2C1A0A] mb-4 md:mb-8 border-b border-[#B4783C]/30 pb-3 md:pb-4 text-center uppercase tracking-wide">
+        {page.title}
+      </h3>
+      <div className="flex-grow flex flex-col space-y-3 md:space-y-6">
+        {page.items.map((item, i) => (
+          <div key={i} className="group">
+            <div className="flex justify-between items-baseline mb-1">
+              <span className="font-serif text-xs md:text-lg text-[#2C1A0A] group-hover:text-[#B4783C] transition-colors">{item.name}</span>
+              <span className="font-sans text-[10px] md:text-sm text-[#B4783C] font-semibold">{item.price}</span>
+            </div>
+            <p className="font-sans text-[8px] md:text-xs text-[#2C1A0A]/60 leading-relaxed italic font-light">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-auto text-center font-sans text-[8px] md:text-xs text-[#2C1A0A]/30 tracking-widest font-light">
+        — {page.pageNum} —
+      </div>
+    </div>
+  </div>
+);
+
 const MenuFlipbook = () => {
   const [menuState, setMenuState] = useState('closed'); 
-  const [flipKey, setFlipKey] = useState(0);
-  
-  const bookRef = useRef(null);
-  const flipInstance = useRef(null);
+  const [currentSpread, setCurrentSpread] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0); 
+  const [isFlipping, setIsFlipping] = useState(false);
+  const [flipDirection, setFlipDirection] = useState('next');
+  const [isMobile, setIsMobile] = useState(false);
+  const [showPages, setShowPages] = useState(false);
 
   useEffect(() => {
-    if (!bookRef.current) return;
-    
-    const timer = setTimeout(() => {
-      if (!bookRef.current) return;
-      const pages = bookRef.current.querySelectorAll('.my-page');
-      
-      if (pages.length === 0) return;
-
-      const flip = new PageFlip(bookRef.current, {
-        width: 400,
-        height: 600,
-        size: 'stretch',
-        // CRITICAL FIX: minWidth 200 makes it IMPOSSIBLE to render 2 pages on a mobile screen (<400px container),
-        // forcing it flawlessly into Single-Page Portrait mode. Desktop (>800px) remains unaffected.
-        minWidth: 200, 
-        maxWidth: 600,
-        minHeight: 200,
-        maxHeight: 800,
-        maxShadowOpacity: 0.5,
-        showCover: false, 
-        usePortrait: true, 
-      });
-
-      flip.loadFromHTML(Array.from(pages));
-      flipInstance.current = flip;
-    }, 50);
-
-    const handleResize = () => {
-        if (flipInstance.current && typeof flipInstance.current.update === 'function') {
-            try { flipInstance.current.update(); } catch(e) {}
-        }
-    };
-    
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', handleResize);
-      if (flipInstance.current) {
-        flipInstance.current.destroy();
-        flipInstance.current = null;
-      }
-    };
-  }, [flipKey]);
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const handleOpen = () => {
     if (menuState !== 'closed') return;
     setMenuState('opening');
-    
-    setTimeout(() => {
-      setMenuState('open');
-    }, 1200);
+    setTimeout(() => setShowPages(true), 300);
+    setTimeout(() => setMenuState('open'), 1200);
   };
 
   const handleClose = () => {
     if (menuState !== 'open') return;
-    
     setMenuState('closing');
-    
+    setTimeout(() => setShowPages(false), 800);
     setTimeout(() => {
       setMenuState('closed');
-      setFlipKey(k => k + 1);
-    }, 1200);
+      setCurrentPage(0);
+      setCurrentSpread(0);
+    }, 1000);
   };
 
   const handleNext = () => {
-    if (flipInstance.current) flipInstance.current.flipNext();
+    if (isFlipping) return;
+    if (isMobile) {
+      if (currentPage < 5) {
+        setFlipDirection('next');
+        setIsFlipping(true);
+        setTimeout(() => {
+          setCurrentPage(prev => prev + 1);
+          setIsFlipping(false);
+        }, 400);
+      }
+    } else {
+      if (currentSpread < 2) {
+        setFlipDirection('next');
+        setIsFlipping(true);
+        setTimeout(() => {
+          setCurrentSpread(prev => prev + 1);
+          setIsFlipping(false);
+        }, 600);
+      }
+    }
   };
 
   const handlePrev = () => {
-    if (flipInstance.current) flipInstance.current.flipPrev();
+    if (isFlipping) return;
+    if (isMobile) {
+      if (currentPage > 0) {
+        setFlipDirection('prev');
+        setIsFlipping(true);
+        setTimeout(() => {
+          setCurrentPage(prev => prev - 1);
+          setIsFlipping(false);
+        }, 400);
+      }
+    } else {
+      if (currentSpread > 0) {
+        setFlipDirection('prev');
+        setIsFlipping(true);
+        setTimeout(() => {
+          setCurrentSpread(prev => prev - 1);
+          setIsFlipping(false);
+        }, 600);
+      }
+    }
+  };
+
+  const handleDragEnd = (e, info) => {
+    if (menuState !== 'open' || isFlipping) return;
+    const swipeThreshold = 50;
+    if (info.offset.x < -swipeThreshold) {
+      handleNext();
+    } else if (info.offset.x > swipeThreshold) {
+      handlePrev();
+    }
   };
 
   return (
-    <section className="pt-16 pb-32 md:py-24 bg-[#FAF6F0] overflow-hidden relative" id="menu">
-      <div className="max-w-7xl mx-auto px-4 md:px-12 flex flex-col items-center">
+    <section className="py-12 md:py-20 bg-[#FAF6F0] overflow-hidden relative min-h-[700px] flex flex-col justify-center" id="menu">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 flex flex-col items-center w-full">
         
-        {/* Header Section */}
-        <div className="text-center mb-20 md:mb-16">
+        <div className="text-center mb-10 md:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="font-serif text-3xl md:text-[48px] text-[#2C1A0A] mb-2">
-              Delicious <span className="text-[#B4783C] italic">Menu</span>
+            <h2 className="font-serif text-3xl md:text-[42px] text-[#2C1A0A] mb-3 uppercase tracking-wide font-normal">
+              The <span className="text-[#B4783C] italic">Mist</span> Menu
             </h2>
-            <p className="font-sans text-sm md:text-base text-[#2C1A0A]/60">A culinary journey awaits</p>
+            <div className="h-[2px] w-12 bg-[#B4783C] mx-auto"></div>
           </motion.div>
         </div>
 
-        <div className="relative max-w-5xl mx-auto w-full flex justify-center">
+        <div className="relative w-full flex flex-col items-center">
           
+          {/* Side Arrows (Desktop/Tablet Only) */}
           <AnimatePresence>
-            {menuState === 'open' && (
-              <motion.button
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                onClick={handleClose}
-                className="hidden md:flex absolute -top-16 right-12 z-50 px-6 py-2 bg-[#2C1A0A] text-white uppercase tracking-widest text-xs rounded-sm hover:bg-[#B4783C] transition-colors shadow-lg items-center space-x-2"
-              >
-                <X size={14} />
-                <span>Close Menu</span>
-              </motion.button>
-            )}
-          </AnimatePresence>
-
-          {/* 3D Scene Wrapper */}
-          <div className="w-full flex justify-center" style={{ perspective: '2000px' }}>
-            
-            {/* 
-              REFINED MOBILE CONTAINER:
-              - Reduced from w-full to w-[85%] and aspect-[4/5] so it looks more like a classic menu card,
-                not overwhelmingly large.
-            */}
-            <div 
-              className={`relative w-[85%] max-w-[340px] aspect-[4/5] md:w-full md:max-w-[800px] md:h-[600px] md:aspect-auto transition-transform duration-[1200ms] ease-in-out ${
-                (menuState === 'closed' || menuState === 'closing') ? 'md:-translate-x-1/4 translate-x-0' : 'translate-x-0'
-              }`}
-            >
-              
-              {/* PageFlip Library Engine (Inner Pages) */}
-              <div 
-                className="absolute inset-0 z-10 transition-opacity duration-300 shadow-2xl"
-                style={{ opacity: menuState === 'closed' ? 0 : 1 }}
-              >
-                <div id="book" ref={bookRef} key={flipKey} className="w-full h-full relative">
-                  {menuData.map((page, index) => (
-                    <div key={index} className="my-page bg-[#F5ECD7]">
-                      <div className="absolute inset-2 md:inset-4 border-[4px] md:border-[8px] border-double border-[#B4783C]/20 pointer-events-none"></div>
-                      
-                      <div className="absolute inset-5 md:inset-8 flex flex-col">
-                        <div 
-                           className={`absolute top-0 bottom-0 w-8 pointer-events-none ${
-                             page.gradientPos === 'left' ? '-left-4 bg-gradient-to-r' : '-right-4 bg-gradient-to-l'
-                           } from-black/5 to-transparent`} 
-                        />
-                        
-                        <h3 className="font-serif text-lg md:text-2xl text-[#2C1A0A] mb-3 md:mb-6 border-b border-[#B4783C]/30 pb-2 md:pb-4 text-center">
-                          {page.title}
-                        </h3>
-                        
-                        <div className="flex-grow flex flex-col gap-3 md:gap-5 text-left">
-                          {page.items.map((item, i) => (
-                            <div key={i}>
-                              <div className="flex justify-between items-start mb-1 gap-2">
-                                <span className="font-serif text-sm md:text-lg text-[#2C1A0A] leading-tight">{item.name}</span>
-                                <span className="font-sans text-[10px] md:text-sm text-[#B4783C] whitespace-nowrap pt-1">{item.price}</span>
-                              </div>
-                              <p className="font-sans text-[10px] md:text-xs text-[#2C1A0A]/60 m-0 leading-tight pr-2">{item.desc}</p>
-                            </div>
-                          ))}
-                        </div>
-                        
-                        <div className="mt-auto pt-2 md:pt-4 text-center font-sans text-[10px] md:text-xs text-[#2C1A0A]/40">
-                          - {page.pageNum} -
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Custom CSS 3D Cover */}
-              <div 
-                className="absolute top-0 right-0 h-full z-50 cursor-pointer shadow-2xl w-full md:w-1/2"
-                style={{
-                  transformOrigin: 'left center',
-                  transform: (menuState === 'opening' || menuState === 'open') ? 'rotateY(-180deg)' : 'rotateY(0deg)',
-                  transition: 'transform 1200ms ease-in-out',
-                  backfaceVisibility: 'hidden',
-                  pointerEvents: menuState === 'closed' ? 'auto' : 'none'
-                }}
-                onClick={handleOpen}
-              >
-                <CoverContent />
-                
-                <div 
-                  className="absolute bottom-8 left-1/2 -translate-x-1/2 font-sans text-[10px] tracking-widest text-[#B4783C] uppercase transition-opacity duration-300"
-                  style={{ opacity: menuState === 'closed' ? 1 : 0 }}
-                >
-                  <span className="animate-pulse">CLICK TO OPEN</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <AnimatePresence>
-            {menuState === 'open' && (
+            {menuState === 'open' && !isMobile && (
               <>
-                <motion.button 
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
+                <motion.button
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
                   onClick={handlePrev}
-                  className="absolute left-[2%] md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-12 z-20 w-8 h-8 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#B4783C] hover:bg-[#B4783C] hover:text-white transition-all"
+                  disabled={currentSpread === 0 || isFlipping}
+                  className="absolute left-0 lg:-left-20 top-1/2 -translate-y-1/2 z-[60] w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center text-[#B4783C] disabled:opacity-0 hover:bg-[#B4783C] hover:text-white transition-all transform hover:scale-110"
                 >
-                  <ChevronLeft className="w-4 h-4 md:w-6 md:h-6" />
+                  <ChevronLeft size={24} />
                 </motion.button>
-
-                <motion.button 
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
+                <motion.button
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
                   onClick={handleNext}
-                  className="absolute right-[2%] md:right-0 top-1/2 -translate-y-1/2 md:translate-x-12 z-20 w-8 h-8 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#B4783C] hover:bg-[#B4783C] hover:text-white transition-all"
+                  disabled={currentSpread === 2 || isFlipping}
+                  className="absolute right-0 lg:-right-20 top-1/2 -translate-y-1/2 z-[60] w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center text-[#B4783C] disabled:opacity-0 hover:bg-[#B4783C] hover:text-white transition-all transform hover:scale-110"
                 >
-                  <ChevronRight className="w-4 h-4 md:w-6 md:h-6" />
+                  <ChevronRight size={24} />
                 </motion.button>
               </>
             )}
           </AnimatePresence>
 
-          {/* Mobile Close Button (Floating Below Flipbook) */}
+          {/* Close Button (Integrated at top-right of book) */}
           <AnimatePresence>
             {menuState === 'open' && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="flex md:hidden absolute -bottom-24 left-1/2 -translate-x-1/2 z-[100] w-fit justify-center pointer-events-auto"
+              <motion.button
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                onClick={handleClose}
+                className="absolute -top-12 right-0 md:-top-10 md:right-0 z-[70] p-2 bg-[#2C1A0A] text-white rounded-full hover:bg-[#B4783C] transition-all shadow-lg flex items-center justify-center"
+                title="Close Menu"
               >
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="px-6 py-3 bg-[#2C1A0A] text-white uppercase tracking-widest text-[10px] rounded-sm hover:bg-[#B4783C] transition-colors shadow-lg flex items-center space-x-2 cursor-pointer active:scale-95"
-                  style={{ touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}
+                <X size={20} />
+              </motion.button>
+            )}
+          </AnimatePresence>
+
+          {/* Book Wrapper with Drag/Swipe Support */}
+          <motion.div 
+            className="relative cursor-grab active:cursor-grabbing"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.1}
+            onDragEnd={handleDragEnd}
+            style={{ 
+              perspective: '2000px',
+              width: isMobile ? 'min(85vw, 320px)' : (window.innerWidth < 1024 ? '680px' : '800px'),
+              height: isMobile ? '480px' : (window.innerWidth < 1024 ? '500px' : '580px'),
+              aspectRatio: isMobile ? '2/3' : 'auto'
+            }}
+          >
+            {/* Pages Layer */}
+            <div 
+              className="absolute inset-0 w-full h-full flex transition-opacity duration-700 pointer-events-none"
+              style={{ opacity: showPages ? 1 : 0, transformStyle: 'preserve-3d' }}
+            >
+              {isMobile ? (
+                <div className="relative w-full h-full overflow-hidden">
+                   <Page page={menuData[currentPage]} />
+                   <AnimatePresence>
+                     {isFlipping && (
+                       <motion.div
+                         key={currentPage + flipDirection}
+                         initial={{ x: flipDirection === 'next' ? '100%' : '-100%', scale: 0.95, opacity: 0 }}
+                         animate={{ x: 0, scale: 1, opacity: 1 }}
+                         exit={{ opacity: 0 }}
+                         transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+                         className="absolute inset-0 z-20"
+                         style={{ boxShadow: flipDirection === 'next' ? '-8px 0 24px rgba(44,26,10,0.2)' : '8px 0 24px rgba(44,26,10,0.2)' }}
+                       >
+                         <Page page={menuData[currentPage + (flipDirection === 'next' ? 1 : -1)]} />
+                       </motion.div>
+                     )}
+                   </AnimatePresence>
+                </div>
+              ) : (
+                <div className="relative w-full h-full flex" style={{ transformStyle: 'preserve-3d' }}>
+                  <div className="absolute left-0 top-0 w-1/2 h-full z-10">
+                    <Page page={menuData[currentSpread * 2]} />
+                  </div>
+                  <div className="absolute left-1/2 top-0 w-1/2 h-full z-10">
+                    <Page page={menuData[currentSpread * 2 + 1]} />
+                  </div>
+                  {isFlipping && (
+                    <motion.div
+                      key={currentSpread + flipDirection}
+                      initial={{ rotateY: flipDirection === 'next' ? 0 : -180 }}
+                      animate={{ rotateY: flipDirection === 'next' ? -180 : 0 }}
+                      transition={{ duration: 0.6, ease: "easeInOut" }}
+                      className="absolute top-0 left-1/2 w-1/2 h-full z-50"
+                      style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
+                    >
+                      <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden' }}>
+                        <Page page={menuData[currentSpread * 2 + (flipDirection === 'next' ? 1 : 0)]} />
+                      </div>
+                      <div className="absolute inset-0" style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}>
+                        <Page page={menuData[(currentSpread + (flipDirection === 'next' ? 1 : -1)) * 2 + (flipDirection === 'next' ? 0 : 1)]} />
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Front Cover */}
+            <div 
+              className="absolute inset-0 z-[55] cursor-pointer shadow-2xl w-full h-full"
+              style={{
+                transformOrigin: 'left center',
+                transform: (menuState === 'open' || menuState === 'opening') ? 'rotateY(-180deg)' : 'rotateY(0deg)',
+                transition: `transform ${menuState === 'closing' ? '1000ms' : '1200ms'} ease-in-out`,
+                backfaceVisibility: 'hidden',
+                pointerEvents: menuState === 'closed' ? 'auto' : 'none'
+              }}
+              onClick={handleOpen}
+            >
+              <CoverContent />
+              {menuState === 'closed' && (
+                <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
+                  <span className="font-sans text-[10px] tracking-[0.3em] text-[#B4783C] uppercase animate-pulse">Click to Open</span>
+                </div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Swipe Hint / Counter */}
+          {menuState === 'open' && (
+            <div className="mt-8 md:mt-10 flex flex-col items-center">
+              <div className="font-serif italic text-[#2C1A0A] text-lg mb-2">
+                {isMobile ? `Page ${currentPage + 1} / 6` : `Spread ${currentSpread + 1} / 3`}
+              </div>
+              <p className="font-sans text-[10px] tracking-[0.2em] text-[#2C1A0A]/40 uppercase">
+                Swipe or use arrows to flip
+              </p>
+            </div>
+          )}
+
+          {/* Mobile Arrows (Compact) */}
+          <AnimatePresence>
+            {menuState === 'open' && isMobile && (
+              <div className="flex items-center space-x-16 mt-6">
+                <button 
+                  onClick={handlePrev}
+                  disabled={currentPage === 0 || isFlipping}
+                  className="w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center text-[#B4783C] disabled:opacity-20"
                 >
-                  <X size={14} />
-                  <span>Close Menu</span>
+                  <ChevronLeft size={20} />
                 </button>
-              </motion.div>
+                <button 
+                  onClick={handleNext}
+                  disabled={currentPage === 5 || isFlipping}
+                  className="w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center text-[#B4783C] disabled:opacity-20"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
             )}
           </AnimatePresence>
 
         </div>
-
       </div>
     </section>
   );

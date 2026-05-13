@@ -6,6 +6,7 @@ import Stats from './components/Stats';
 import Experience from './components/Experience';
 import MenuFlipbook from './components/MenuFlipbook';
 import SignatureGallery from './components/SignatureGallery';
+import BanquetsShowcase from './components/BanquetsShowcase';
 import Banquets from './components/Banquets';
 import Location from './components/Location';
 import Footer from './components/Footer';
@@ -50,6 +51,7 @@ function App() {
       <Experience />
       <MenuFlipbook />
       <SignatureGallery />
+      <BanquetsShowcase />
       <Banquets />
       <Location />
       <Footer />

@@ -37,33 +37,39 @@ const OurStory = () => {
               A Dining Experience<br />Like No Other
             </h2>
 
-            <div className="space-y-8 mb-12">
+            <div className="space-y-10 mb-12">
               <div className="flex items-start">
-                <div className="w-10 h-10 rounded-full bg-spice/10 flex items-center justify-center mr-5 shrink-0">
-                  <span className="text-spice text-xl">🎵</span>
+                <div className="font-serif text-lg text-[#B4783C] mr-6 pt-1 flex items-center space-x-2 shrink-0">
+                   <span className="w-4 h-[1px] bg-[#B4783C]/30"></span>
+                   <span>01</span>
+                   <span className="w-4 h-[1px] bg-[#B4783C]/30"></span>
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-deep font-medium mb-1">Live Music Every Evening</h3>
+                  <h3 className="font-serif text-xl text-deep font-medium mb-2">Live Music Every Evening</h3>
                   <p className="font-sans text-sm text-muted leading-relaxed">Let the melodies elevate your dining experience into something truly unforgettable.</p>
                 </div>
               </div>
               
               <div className="flex items-start">
-                <div className="w-10 h-10 rounded-full bg-spice/10 flex items-center justify-center mr-5 shrink-0">
-                  <span className="text-spice text-xl">🏔️</span>
+                <div className="font-serif text-lg text-[#B4783C] mr-6 pt-1 flex items-center space-x-2 shrink-0">
+                   <span className="w-4 h-[1px] bg-[#B4783C]/30"></span>
+                   <span>02</span>
+                   <span className="w-4 h-[1px] bg-[#B4783C]/30"></span>
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-deep font-medium mb-1">Rooftop Buffet</h3>
+                  <h3 className="font-serif text-xl text-deep font-medium mb-2">Rooftop Buffet</h3>
                   <p className="font-sans text-sm text-muted leading-relaxed">Dine under the open sky with unlimited spreads and a view of Vastral Lake.</p>
                 </div>
               </div>
 
               <div className="flex items-start">
-                <div className="w-10 h-10 rounded-full bg-spice/10 flex items-center justify-center mr-5 shrink-0">
-                  <span className="text-spice text-xl">🎉</span>
+                <div className="font-serif text-lg text-[#B4783C] mr-6 pt-1 flex items-center space-x-2 shrink-0">
+                   <span className="w-4 h-[1px] bg-[#B4783C]/30"></span>
+                   <span>03</span>
+                   <span className="w-4 h-[1px] bg-[#B4783C]/30"></span>
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-deep font-medium mb-1">Crafted for Celebrations</h3>
+                  <h3 className="font-serif text-xl text-deep font-medium mb-2">Crafted for Celebrations</h3>
                   <p className="font-sans text-sm text-muted leading-relaxed">Birthdays, anniversaries, corporate events — we make every occasion special.</p>
                 </div>
               </div>
